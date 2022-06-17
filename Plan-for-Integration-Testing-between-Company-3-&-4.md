@@ -10,7 +10,8 @@ There are a couple of strategies we came up with in company 3 to test our functi
 
 We've looked at a few options which could work, and some that turned out to not be possible without spending money to have the necessary number of team members:
 * **Postman**: Suggested as their test collections (https://www.postman.com/use-cases/api-testing-automation/) are geared specifically to testing APIs (REST and GraphQL). However, they are limited to 3 team members per team, so we would have to store duplicates of our tests, and we must store test collections on Postman, cannot pull it from the shared repository.
-* **TypeScript and Jest**: Aomi working on a proof-of-concept which runs as follows: Github Actions pulls docker images from all the modules (front-end, back-end, algorithm 1, algorithm 2), and executes tests written in TypeScript. Same functionality as Postman, and we do not need any additional accounts. 
+* **TypeScript and Jest**: Aomi working on a proof-of-concept which runs as follows: Github Actions pulls docker images from all the modules (front-end, back-end, algorithm 1, algorithm 2), and executes tests written in TypeScript. Same functionality as Postman, and we do not need any additional accounts. See POC here: https://github.com/SENG499-S22-Company3/shared/tree/aomi/feat/testing-infra 
+* **Heroku Staging Environment**: On top of a production environment which we already have, we can add a staging environment where we can execute API integration tests. We would have to still pull tests from Github, and find a way to execute them on the endpoints. Even if we go with another solution, good idea to have a staging environment anyways.
 
 # Proposed Strategy
 
