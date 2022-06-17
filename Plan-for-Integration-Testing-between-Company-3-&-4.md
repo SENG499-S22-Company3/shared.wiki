@@ -13,6 +13,8 @@ We've looked at a few options which could work, and some that turned out to not 
 * **TypeScript and Jest**: Aomi working on a proof-of-concept which runs as follows: Github Actions pulls docker images from all the modules (front-end, back-end, algorithm 1, algorithm 2), and executes tests written in TypeScript. Same functionality as Postman, and we do not need any additional accounts. See POC here: https://github.com/SENG499-S22-Company3/shared/tree/aomi/feat/testing-infra 
 * **Heroku Staging Environment**: On top of a production environment which we already have, we can add a staging environment where we can execute API integration tests. We would have to still pull tests from Github, and find a way to execute them on the endpoints. Even if we go with another solution, good idea to have a staging environment anyways.
 
+![Integration Testing Diagram](https://github.com/SENG499-S22-Company3/shared/blob/main/images/integration-test-diagram.png)
+
 # Proposed Strategy
 
 We could have a repository (maybe this one or something company 4 creates), which is used to store all our integration tests, both company-wide and sub-team level. **Current strategy for company 3:** We can pull the code from the shared repository into Github Actions, pull docker images, run tests within the CI worker, run tests within the CI worker,  and report results. This could be scheduled to be a nightly build as we do not want to use up our free Github Actions CI time. There are 2 ways that we've thought of that we could conduct the test themselves:
